@@ -1,19 +1,29 @@
-# Joseph Wu
+# Prasanga Tiwari
 
-Personal portfolio for Joseph Wu, senior software engineer. The site covers Python platforms, AI engineering, experience, selected work, and contact.
+Portfolio site for Prasanga Tiwari, senior full-stack and blockchain engineer. Built for linking from an Upwork profile and Upwork portfolio items.
 
-Live site: [https://ijosephwu.github.io](https://ijosephwu.github.io)
+All copy lives in `src/data.ts`. Set `profile.upworkUrl` to the public Upwork profile URL to show the "Hire me on Upwork" buttons.
 
-Content lives in `src/react-app/data/portfolio.ts`. Email and phone are set there. The contact form delivers messages to Joseph through `/api/contact` when the Cloudflare worker is available, and through FormSubmit on GitHub Pages.
+## Upwork contact policy
+
+Upwork does not allow contact details to be shared before a contract starts. This site has no email, phone, LinkedIn, résumé download, or contact form. Keep it that way. Clients reach Prasanga through Upwork only.
+
+Each case study has its own anchor, so an Upwork portfolio item can link straight to it:
+
+- `#investalytix` (includes a working WACC calculator)
+- `#ghostrep`
+- `#spooons`
+- `#blockchain` (blockchain systems)
 
 ## Scripts
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://127.0.0.1:5178
 npm run build
-npm run build:pages
 npm run preview
 ```
 
-GitHub Pages serves the static build from `docs/`. Rebuild it with `npm run build:pages`, then copy `dist` to `docs`. The portrait is `public/images/joseph-portrait.jpg`. The downloadable resume is `public/resume/joseph-wu-resume.pdf`.
+## GitHub Pages
+
+Push to GitHub and set Pages to deploy from **GitHub Actions**. `.github/workflows/pages.yml` builds and deploys `dist`. For a project site (`user.github.io/repo/`), set `VITE_BASE: /repo/` in the workflow.
