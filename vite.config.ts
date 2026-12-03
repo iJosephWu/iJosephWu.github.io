@@ -1,15 +1,20 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { cloudflare } from "@cloudflare/vite-plugin";
 
-function siteBase() {
-  const raw = process.env.VITE_BASE || "/";
-  if (raw === "/") return "/";
-  return raw.endsWith("/") ? raw : `${raw}/`;
-}
+const isGitHubPages =
+  process.env.GITHUB_PAGES === "true" || process.env.npm_lifecycle_event === "build:pages";
 
 export default defineConfig({
-  base: siteBase(),
-  plugins: [react()],
-  server: { host: "127.0.0.1", port: 5178, strictPort: true },
-  preview: { host: "127.0.0.1", port: 4178 },
+  plugins: [react(), tailwindcss(), ...(isGitHubPages ? [] : [cloudflare()])],
+  server: {
+    host: "127.0.0.1",
+    port: 5175,
+    strictPort: true,
+  },
+  preview: {
+    host: "127.0.0.1",
+    port: 4175,
+  },
 });
