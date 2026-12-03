@@ -1,14 +1,16 @@
-import { education } from "../data/portfolio";
+import { useLanguage } from "../i18n/context";
 import { Container } from "../components/Container";
 import { Reveal } from "../components/Reveal";
 
 export function Education() {
+  const { t } = useLanguage();
+  const education = t.education;
   return (
     <section id="education" className="scroll-mt-24 py-8 sm:py-12">
       <Container>
         <Reveal>
           <article className="panel p-6 sm:p-8 lg:p-10">
-            <p className="eyebrow">06 / Education</p>
+            <p className="eyebrow">{education.index}</p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h2 className="display text-4xl sm:text-5xl">{education.school}</h2>
@@ -20,11 +22,11 @@ export function Education() {
               </p>
             </div>
             <p className="mt-8 font-mono text-[0.68rem] tracking-[0.18em] text-muted">
-              ACHIEVEMENTS
+              {education.achievementsLabel}
             </p>
             <div className="mt-4 grid gap-3 md:grid-cols-3">
-              {education.achievements.map((item) => (
-                <div key={item.title} className="rounded-2xl border border-line bg-bg/50 p-4">
+              {education.achievements.map((item, index) => (
+                <div key={index} className="rounded-2xl border border-line bg-bg/50 p-4">
                   <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted">{item.body}</p>
                 </div>

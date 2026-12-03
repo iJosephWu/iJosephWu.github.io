@@ -1,5 +1,6 @@
-import { Cloud, Database, LayoutGrid, Sparkles, SquareTerminal } from "lucide-react";
-import { skillGroups, stackRows } from "../data/portfolio";
+import { Blocks, Cloud, LayoutGrid, Sparkles, SquareTerminal, Users, Workflow } from "lucide-react";
+import { stackRows } from "../data/shared";
+import { useLanguage } from "../i18n/context";
 import { Container } from "../components/Container";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
@@ -7,9 +8,11 @@ import { SectionHeading } from "../components/SectionHeading";
 const icons = {
   spark: Sparkles,
   terminal: SquareTerminal,
-  layout: LayoutGrid,
+  workflow: Workflow,
   cloud: Cloud,
-  database: Database,
+  layout: LayoutGrid,
+  blocks: Blocks,
+  users: Users,
 } as const;
 
 function NodeMark() {
@@ -32,18 +35,21 @@ function NodeMark() {
 
 export function Expertise() {
   const skills = stackRows.flat();
+  const { t } = useLanguage();
 
   return (
     <section id="expertise" className="scroll-mt-24 py-16 sm:py-24">
       <Container>
         <SectionHeading
-          index="02 / Expertise"
-          title="Technologies I work with."
-          lead="AI platforms, Python services, and production systems."
+          index={t.expertise.index}
+          title={t.expertise.title}
+          lead={t.expertise.lead}
         />
 
         <div className="mt-12">
-          <p className="font-mono text-[0.68rem] tracking-[0.18em] text-muted">PRIMARY STACK</p>
+          <p className="font-mono text-[0.68rem] tracking-[0.18em] text-muted">
+            {t.expertise.stackLabel}
+          </p>
           <ul className="mt-4 flex flex-wrap gap-2 xl:hidden">
             {skills.map((skill) => (
               <li key={skill} className="tag">
@@ -65,10 +71,10 @@ export function Expertise() {
         </div>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
-          {skillGroups.map((group, index) => {
+          {t.expertise.skillGroups.map((group, index) => {
             const Icon = icons[group.icon];
             return (
-              <Reveal key={group.title} className={group.span} delay={index * 0.04}>
+              <Reveal key={group.icon} className={group.span} delay={index * 0.04}>
                 <article className="panel-glow flex h-full flex-col p-6">
                   <div className="flex items-start justify-between gap-3">
                     <span className="grid size-10 place-items-center rounded-xl border border-line text-accent">

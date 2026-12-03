@@ -21,27 +21,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Joseph Wu is a senior software engineer in Florida building Python platforms, retrieval systems, and AI-enabled applications."
+      content="Joseph Wu is a senior AI/ML engineer in Singapore building LLM applications, agentic AI, production machine learning, and blockchain systems."
     />
     <meta name="theme-color" content="#080B12" />
-    <title>Joseph Wu | Senior Software Engineer</title>
+    <title>Joseph Wu | Senior AI/ML Engineer</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Joseph Wu",
-        "jobTitle": "Senior Software Engineer",
+        "jobTitle": "Senior AI/ML Engineer",
         "email": "josephwu90@gmail.com",
         "telephone": "+1-828-715-3599",
         "address": {
           "@type": "PostalAddress",
-          "addressRegion": "FL",
-          "addressCountry": "United States"
+          "addressCountry": "Singapore"
         },
+        "alumniOf": "Wuhan University",
         "knowsLanguage": ["English", "Mandarin"]
       }
     </script>
     <script>
+      try {
+        var lang = localStorage.getItem("lang");
+        if (lang !== "en" && lang !== "zh") {
+          lang = (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+        }
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      } catch (e) {}
       try {
         var stored = localStorage.getItem("theme");
         var theme =
@@ -60,8 +67,8 @@
         if (darkIcon) darkIcon.media = theme === "dark" ? "all" : "not all";
       } catch (e) {}
     </script>
-    <script type="module" crossorigin src="/assets/index-Cl8ekRXI.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Di-qacRw.css">
+    <script type="module" crossorigin src="/assets/index-BHGQ0v7w.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DaoJ6-Hf.css">
   </head>
   <body>
     <div id="root"></div>

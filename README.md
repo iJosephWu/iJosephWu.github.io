@@ -1,10 +1,10 @@
 # Joseph Wu
 
-Personal portfolio for Joseph Wu, senior software engineer. The site covers Python platforms, AI engineering, experience, selected work, and contact.
+Personal portfolio for Joseph Wu, senior AI/ML engineer. The site covers LLM applications, agentic AI, production ML, blockchain systems, experience, selected work, and contact, in English and Chinese.
 
 Live site: [https://ijosephwu.github.io](https://ijosephwu.github.io)
 
-Content lives in `src/react-app/data/portfolio.ts`. Email and phone are set there. The contact form delivers messages to Joseph through `/api/contact` when the Cloudflare worker is available, and through FormSubmit on GitHub Pages.
+Content lives in `src/react-app/data/`: `content.en.ts` and `content.zh.ts` hold the English and Chinese text (both typed by `types.ts`, so a missing translation fails the type check), and `shared.ts` holds email, phone, social links, and the tech stack. Visitors switch language with the EN | 中文 button in the header; the choice is saved in `localStorage`, and first visits follow the browser language. The contact form delivers messages to Joseph through `/api/contact` when the Cloudflare worker is available, and through FormSubmit on GitHub Pages.
 
 ## Scripts
 
@@ -16,4 +16,4 @@ npm run build:pages
 npm run preview
 ```
 
-GitHub Pages serves the static build from `docs/`. Rebuild it with `npm run build:pages`, then copy `dist` to `docs`. The portrait is `public/images/joseph-portrait.jpg`. The downloadable resume is `public/resume/joseph-wu-resume.pdf`.
+GitHub Pages serves the static build from `docs/`. Rebuild it with `npm run build:pages`, then copy `dist` to `docs`. The portrait is `public/images/joseph-portrait.jpg`. The downloadable resumes are `public/resume/joseph-wu-resume-en.pdf` and `public/resume/joseph-wu-resume-zh.pdf`; the download button serves the one for the current language.

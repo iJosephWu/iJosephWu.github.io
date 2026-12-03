@@ -1,23 +1,26 @@
 import { Check, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
 import { type FormEvent, useState } from "react";
-import { contactIntro, profile } from "../data/portfolio";
+import { shared } from "../data/shared";
+import type { PortfolioContent } from "../data/types";
+import { useLanguage } from "../i18n/context";
 import { Container } from "../components/Container";
 import { Reveal } from "../components/Reveal";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const sendTimeoutMs = 20000;
 
-function deliveryError(detail = "") {
+function deliveryError(copy: PortfolioContent["contact"], detail = "") {
   if (/activat/i.test(detail)) {
-    return `Open the Activate Form email sent to ${profile.email}, then send again.`;
+    return copy.activate(shared.email);
   }
-  return `The message could not be sent. Email ${profile.email} or try again.`;
+  return copy.failed(shared.email);
 }
 
 async function deliverInquiry(
   name: string,
   email: string,
   message: string,
+  subject: string,
   signal: AbortSignal,
 ) {
   try {
@@ -49,10 +52,10 @@ async function deliverInquiry(
   payload.set("message", message);
   payload.set("_captcha", "false");
   payload.set("_replyto", email);
-  payload.set("_subject", `Portfolio inquiry from ${name}`);
+  payload.set("_subject", subject);
   payload.set("_template", "table");
 
-  const response = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+  const response = await fetch(`https://formsubmit.co/ajax/${shared.email}`, {
     method: "POST",
     headers: { Accept: "application/json" },
     body: payload,
@@ -75,9 +78,11 @@ export function Contact() {
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
+  const { t } = useLanguage();
+  const copy = t.contact;
 
   const copyEmail = async () => {
-    await navigator.clipboard.writeText(profile.email);
+    await navigator.clipboard.writeText(shared.email);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1600);
   };
@@ -94,12 +99,12 @@ export function Contact() {
     if (honeypot) {
       form.reset();
       setError("");
-      setStatus("Thanks. Your message was sent to Joseph.");
+      setStatus(copy.sent);
       return;
     }
 
     if (!name || !email || !message || !emailPattern.test(email)) {
-      setError("Add your name, a valid email, and a message.");
+      setError(copy.invalid);
       setStatus("");
       return;
     }
@@ -112,16 +117,22 @@ export function Contact() {
     const timer = window.setTimeout(() => controller.abort(), sendTimeoutMs);
 
     try {
-      const delivered = await deliverInquiry(name, email, message, controller.signal);
+      const delivered = await deliverInquiry(
+        name,
+        email,
+        message,
+        copy.subject(name),
+        controller.signal,
+      );
       if (!delivered.ok) {
-        setError(deliveryError("error" in delivered ? delivered.error : ""));
+        setError(deliveryError(copy, "error" in delivered ? delivered.error : ""));
         return;
       }
 
       form.reset();
-      setStatus("Thanks. Your message was sent to Joseph.");
+      setStatus(copy.sent);
     } catch {
-      setError(deliveryError());
+      setError(deliveryError(copy));
     } finally {
       window.clearTimeout(timer);
       setSending(false);
@@ -132,23 +143,23 @@ export function Contact() {
     <section id="contact" className="scroll-mt-24 py-16 sm:py-24">
       <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-12">
         <Reveal>
-          <p className="eyebrow">07 / Contact</p>
+          <p className="eyebrow">{copy.index}</p>
           <h2 className="display mt-4 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-            {"Let's build"}
-            <br />
-            something
-            <br />
-            meaningful.
+            {copy.titleLines.map((line, index) => (
+              <span key={index} className="block">
+                {line}
+              </span>
+            ))}
           </h2>
-          <p className="mt-6 max-w-md text-base leading-7 text-muted">{contactIntro}</p>
+          <p className="mt-6 max-w-md text-base leading-7 text-muted">{copy.intro}</p>
           <ul className="mt-6 space-y-3 text-sm">
             <li className="flex flex-wrap items-center gap-2">
               <Mail size={15} className="text-accent" />
               <a
-                href={`mailto:${profile.email}`}
+                href={`mailto:${shared.email}`}
                 className="text-ink no-underline hover:text-accent"
               >
-                {profile.email}
+                {shared.email}
               </a>
               <button
                 type="button"
@@ -156,24 +167,24 @@ export function Contact() {
                 className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-line px-2.5 py-1 text-xs text-muted hover:text-ink"
               >
                 {copied ? <Check size={12} /> : <Copy size={12} />}
-                {copied ? "Copied" : "Copy"}
+                {copied ? copy.copied : copy.copy}
               </button>
             </li>
             <li>
               <a
-                href={`tel:${profile.phone}`}
+                href={`tel:${shared.phone}`}
                 className="inline-flex items-center gap-2 text-ink no-underline hover:text-accent"
               >
                 <Phone size={15} className="text-accent" />
-                {profile.phoneDisplay}
+                {shared.phoneDisplay}
               </a>
             </li>
             <li className="inline-flex items-center gap-2 text-muted">
               <MapPin size={15} className="text-accent" />
-              {profile.location}
+              {t.profile.location}
             </li>
           </ul>
-          <p className="mt-4 text-sm text-muted">{profile.languages}</p>
+          <p className="mt-4 text-sm text-muted">{t.profile.languages}</p>
         </Reveal>
 
         <Reveal delay={0.06}>
@@ -187,11 +198,11 @@ export function Contact() {
               className="sr-only"
             />
             <label className="block text-sm text-muted">
-              Name
+              {copy.name}
               <input className="field mt-2" name="name" autoComplete="name" disabled={sending} />
             </label>
             <label className="block text-sm text-muted">
-              Email
+              {copy.email}
               <input
                 className="field mt-2"
                 name="email"
@@ -201,7 +212,7 @@ export function Contact() {
               />
             </label>
             <label className="block text-sm text-muted">
-              Message
+              {copy.message}
               <textarea
                 className="field mt-2 min-h-32 resize-y"
                 name="message"
@@ -210,7 +221,7 @@ export function Contact() {
             </label>
             <button type="submit" className="btn btn-primary" disabled={sending}>
               <Send size={16} strokeWidth={2.25} />
-              {sending ? "Sending..." : "Send email"}
+              {sending ? copy.sending : copy.send}
             </button>
             {error ? <p className="text-sm text-accent">{error}</p> : null}
             {status ? <p className="text-sm text-muted">{status}</p> : null}

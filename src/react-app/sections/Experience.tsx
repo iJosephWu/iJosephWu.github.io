@@ -1,26 +1,27 @@
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { experience } from "../data/portfolio";
+import { useLanguage } from "../i18n/context";
 import { Container } from "../components/Container";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
 
 export function Experience() {
   const [open, setOpen] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   return (
     <section id="experience" className="scroll-mt-24 py-16 sm:py-24">
       <Container>
         <SectionHeading
-          index="03 / Experience"
-          title="My professional journey."
-          lead="From Wave HQ to AI product engineering at Arbitexia."
+          index={t.experience.index}
+          title={t.experience.title}
+          lead={t.experience.lead}
         />
 
         <div className="relative mt-12 space-y-4">
           <div className="absolute top-6 bottom-6 left-4 hidden w-px -translate-x-1/2 bg-line md:block" />
-          {experience.map((job, index) => {
-            const key = `${job.company}-${job.role}`;
+          {t.experience.jobs.map((job, index) => {
+            const key = `${job.company}-${index}`;
             const expanded = open === key;
             return (
               <Reveal key={key} delay={index * 0.04}>
@@ -41,7 +42,6 @@ export function Experience() {
                         <p className="font-mono text-[0.68rem] tracking-[0.16em] text-muted uppercase">
                           {job.dates}
                         </p>
-                        <p className="mt-1 text-sm text-muted">{job.location}</p>
                       </div>
                     </div>
                     <p className="mt-4 max-w-3xl text-sm leading-7 text-muted">{job.summary}</p>
@@ -58,14 +58,14 @@ export function Experience() {
                       aria-expanded={expanded}
                       onClick={() => setOpen(expanded ? null : key)}
                     >
-                      {expanded ? "Hide contributions" : "Show contributions"}
+                      {expanded ? t.experience.hideContributions : t.experience.showContributions}
                       <ChevronDown size={16} className={expanded ? "rotate-180" : ""} />
                     </button>
                     {expanded ? (
                       <ul className="mt-4 space-y-2 border-t border-line pt-4 text-sm leading-6 text-muted">
-                        {job.contributions.map((item) => (
+                        {job.contributions.map((item, itemIndex) => (
                           <li
-                            key={item}
+                            key={itemIndex}
                             className="pl-4 before:absolute before:-ml-4 before:text-accent before:content-['•'] relative"
                           >
                             {item}

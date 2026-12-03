@@ -1,6 +1,9 @@
+import { useLanguage } from "../i18n/context";
+
 export function BrandMark({ variant = "lockup" }: { variant?: "lockup" | "footer" }) {
+  const { t } = useLanguage();
   return (
-    <a href="#home" className="flex items-center gap-3 no-underline" aria-label="Joseph Wu, home">
+    <a href="#home" className="flex items-center gap-3 no-underline" aria-label={t.ui.brandHome}>
       <img
         src="/branding/logo-icon.svg"
         alt=""

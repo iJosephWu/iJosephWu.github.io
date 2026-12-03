@@ -38,9 +38,15 @@
   --color-accent: var(--accent);
   --color-cyan: var(--cyan);
   --color-line: var(--line);
-  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk Variable", "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-sans:
+    "Inter Variable", Inter, ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-display:
+    "Space Grotesk Variable", "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", monospace;
 }
 
 html {
@@ -294,4 +300,13 @@ body::before {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Chinese text: wide tracking and negative display spacing look broken on CJK glyphs. */
+:lang(zh) .eyebrow {
+  letter-spacing: 0.08em;
+}
+
+:lang(zh) .display {
+  letter-spacing: 0;
 }

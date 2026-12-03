@@ -1,19 +1,20 @@
-import { principles } from "../data/portfolio";
+import { useLanguage } from "../i18n/context";
 import { Container } from "../components/Container";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
 
 export function Philosophy() {
+  const { t } = useLanguage();
   return (
     <section id="philosophy" className="scroll-mt-24 py-16 sm:py-24">
       <Container>
         <SectionHeading
-          index="05 / Philosophy"
-          title="How I build software."
-          lead="Reliable services, practical architecture, and measurable AI."
+          index={t.philosophy.index}
+          title={t.philosophy.title}
+          lead={t.philosophy.lead}
         />
         <div className="mt-12 grid gap-4 md:grid-cols-2">
-          {principles.map((item, index) => (
+          {t.philosophy.principles.map((item, index) => (
             <Reveal key={item.number} delay={index * 0.04}>
               <article className="panel h-full p-6 sm:p-7">
                 <p className="font-mono text-sm text-accent">{item.number}</p>
