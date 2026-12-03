@@ -16,4 +16,10 @@ npm run build:pages
 npm run preview
 ```
 
-GitHub Pages serves the static build from `docs/`. Rebuild it with `npm run build:pages`, then copy `dist` to `docs`. The portrait is `public/images/joseph-portrait.jpg`. The downloadable resumes are `public/resume/joseph-wu-resume-en.pdf` and `public/resume/joseph-wu-resume-zh.pdf`; the download button serves the one for the current language.
+## Deployment
+
+Pushing to `main` deploys the site. The workflow in `.github/workflows/pages.yml` installs dependencies, lints, runs `npm run build:pages` (type-check + Vite build), and publishes `dist` to GitHub Pages. There is no build step to run by hand and no build output to commit. Follow progress in the repository's **Actions** tab.
+
+One-time setup: in the repository, go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
+
+`docs/` is a committed copy of the last build, only used while Pages is still set to deploy from the `main` branch's `/docs` folder. Once the source is GitHub Actions, it is ignored and can be deleted. The portrait is `public/images/joseph-portrait.jpg`. The downloadable resumes are `public/resume/joseph-wu-resume-en.pdf` and `public/resume/joseph-wu-resume-zh.pdf`; the download button serves the one for the current language.
