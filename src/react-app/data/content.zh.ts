@@ -2,13 +2,13 @@ import type { PortfolioContent } from "./types";
 
 export const zh: PortfolioContent = {
   meta: {
-    title: "Joseph Wu（吴杰）| 高级 AI/ML 工程师",
+    title: "Joseph Wu（吴杰）| 高级 AI/ML 工程师（高级人工智能工程师）",
     description:
       "Joseph Wu（吴杰），现居新加坡的高级 AI/ML 工程师，专注于大语言模型（LLM）应用、AI 智能体、生产级机器学习及区块链系统开发。",
   },
   profile: {
-    role: "高级 AI/ML 工程师",
-    label: "高级 AI/ML 工程师 · 人工智能及区块链方向",
+    role: "高级 AI/ML 工程师（高级人工智能工程师）",
+    label: "高级 AI/ML 工程师（高级人工智能工程师）· 人工智能、区块链方向",
     headlineLead: "你好，我是",
     headlineName: "Joseph Wu.",
     subhead: "构建可靠、可扩展的大语言模型应用与生产级机器学习系统。",
@@ -165,8 +165,21 @@ export const zh: PortfolioContent = {
         title: "前端开发",
         icon: "layout",
         span: "xl:col-span-2",
-        body: "面向业务与内部工具的类型安全、可复用界面。",
-        tags: ["React", "TypeScript"],
+        body: "基于 React、Next.js 与 Vue 构建单页应用，结合 Redux、React Query、Tailwind CSS 与 Material UI，并以 Jest 测试。",
+        tags: [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Redux",
+          "React Query",
+          "Tailwind CSS",
+          "Material UI",
+          "单页应用（SPA）架构",
+          "性能优化",
+          "Jest",
+          "Vue",
+        ],
       },
       {
         title: "区块链",
