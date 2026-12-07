@@ -1,9 +1,12 @@
+// Imported (not in public/) so each build gives the file a content-hashed URL and browsers never show a stale copy.
+import portrait from "../assets/joseph-portrait.jpg";
+
 export const shared = {
   name: "Joseph Wu",
   email: "josephwu90@gmail.com",
   phone: "+17543283594",
   phoneDisplay: "+1 754 328 3594",
-  portrait: "/images/joseph-portrait.jpg",
+  portrait,
 } as const;
 
 export const socialLinks = [

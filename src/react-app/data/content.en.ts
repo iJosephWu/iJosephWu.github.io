@@ -1,3 +1,4 @@
+import resume from "../assets/resume/joseph-wu-resume-en.pdf?url";
 import type { PortfolioContent } from "./types";
 
 export const en: PortfolioContent = {
@@ -16,7 +17,7 @@ export const en: PortfolioContent = {
     location: "Singapore",
     languages: "English and Mandarin",
     portraitAlt: "Portrait of Joseph Wu",
-    resume: "/resume/joseph-wu-resume-en.pdf",
+    resume,
     resumeName: "Joseph_Wu_Resume.pdf",
   },
   ui: {
