@@ -229,6 +229,7 @@ export const en: PortfolioContent = {
         company: "Arbitexia Limited",
         role: "Senior AI/ML Engineer",
         dates: "Jan 2025 – Present",
+        location: "Hong Kong",
         summary:
           "Team leadership, AI system architecture, AI agents, RAG, model fine-tuning and evaluation, MLOps, and a blockchain payment platform.",
         tags: [
@@ -261,7 +262,8 @@ export const en: PortfolioContent = {
       {
         company: "The Larynx",
         role: "Senior Software Engineer",
-        dates: "Apr 2019 – Dec 2024",
+        dates: "Apr 2020 – Dec 2024",
+        location: "Remote",
         summary:
           "Genomic machine learning, AI agents, fraud detection, DeFi, NFTs, real-time gaming platforms, and wallet and transaction services.",
         tags: [
@@ -298,7 +300,8 @@ export const en: PortfolioContent = {
       {
         company: "eBay Inc",
         role: "Software Engineer",
-        dates: "Jul 2015 – Mar 2019",
+        dates: "Jul 2015 – Mar 2020",
+        location: "San Jose, CA, USA",
         summary:
           "Search relevance ranking, neural ranking evaluation, product classification, and ML data pipelines.",
         tags: [
@@ -320,8 +323,9 @@ export const en: PortfolioContent = {
       },
       {
         company: "Singsys",
-        role: "Junior Software Engineer",
+        role: "Intern / Junior Software Developer",
         dates: "Aug 2012 – Jun 2015",
+        location: "Singapore",
         summary:
           "Full-stack business features, data validation, API performance, reusable frontend components, and deployments.",
         tags: [
@@ -451,7 +455,7 @@ export const en: PortfolioContent = {
       },
       {
         title: "Career start",
-        body: "Moved straight into full-stack engineering at Singsys after graduating in 2012.",
+        body: "Joined Singsys in Singapore in 2012, starting as an intern and moving into full-stack development.",
       },
     ],
   },

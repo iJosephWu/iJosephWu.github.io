@@ -42,9 +42,19 @@ export function Experience() {
                         <p className="font-mono text-[0.68rem] tracking-[0.16em] text-muted uppercase">
                           {job.dates}
                         </p>
+                        <p className="mt-1 text-sm text-muted">{job.location}</p>
                       </div>
                     </div>
-                    <p className="mt-4 max-w-3xl text-sm leading-7 text-muted">{job.summary}</p>
+                    {job.companyNote ? (
+                      <p className="mt-4 max-w-3xl text-sm leading-7 text-muted">
+                        {job.companyNote}
+                      </p>
+                    ) : null}
+                    <p
+                      className={`${job.companyNote ? "mt-1" : "mt-4"} max-w-3xl text-sm leading-7 text-muted`}
+                    >
+                      {job.summary}
+                    </p>
                     <ul className="mt-4 flex flex-wrap gap-2">
                       {job.tags.map((tag) => (
                         <li key={tag} className="tag">

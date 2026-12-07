@@ -227,8 +227,11 @@ export const zh: PortfolioContent = {
         company: "Arbitexia Limited",
         role: "高级 AI/ML 工程师",
         dates: "2025 年 1 月 ~ 至今",
+        location: "中国香港",
+        companyNote:
+          "公司简介：软件与 AI 解决方案公司，为企业客户提供软件工程、SaaS 平台、AI 应用及业务自动化服务。",
         summary:
-          "工作职责：团队管理、AI 系统架构、AI 智能体、RAG、模型微调与评测、MLOps、区块链支付平台",
+          "负责方向：团队管理、AI 系统架构、AI 智能体、RAG、模型微调与评测、MLOps、区块链支付平台",
         tags: [
           "Python",
           "LangGraph",
@@ -259,9 +262,11 @@ export const zh: PortfolioContent = {
       {
         company: "The Larynx",
         role: "高级软件工程师",
-        dates: "2019 年 4 月 ~ 2024 年 12 月",
+        dates: "2020 年 4 月 ~ 2024 年 12 月",
+        location: "远程",
+        companyNote: "公司简介：专业的软件开发及技术服务公司。",
         summary:
-          "工作职责：基因组机器学习、AI 智能体、欺诈检测、DeFi、NFT、实时游戏平台、钱包与交易服务",
+          "负责方向：基因组机器学习、AI 智能体、欺诈检测、DeFi、NFT、实时游戏平台、钱包与交易服务",
         tags: [
           "Python",
           "XGBoost",
@@ -296,8 +301,10 @@ export const zh: PortfolioContent = {
       {
         company: "eBay Inc",
         role: "软件工程师",
-        dates: "2015 年 7 月 ~ 2019 年 3 月",
-        summary: "工作职责：搜索相关性排序、神经排序模型评估、商品分类、机器学习数据管道",
+        dates: "2015 年 7 月 ~ 2020 年 3 月",
+        location: "美国加州圣何塞",
+        companyNote: "公司简介：全球知名电子商务平台，美国纳斯达克上市公司。",
+        summary: "负责方向：搜索相关性排序、神经排序模型评估、商品分类、机器学习数据管道",
         tags: [
           "Python",
           "PyTorch",
@@ -317,9 +324,11 @@ export const zh: PortfolioContent = {
       },
       {
         company: "Singsys",
-        role: "初级软件工程师",
+        role: "实习生 / 初级软件开发工程师",
         dates: "2012 年 8 月 ~ 2015 年 6 月",
-        summary: "工作职责：全栈业务功能开发、数据校验、API 性能优化、前端组件化、部署管理",
+        location: "新加坡",
+        companyNote: "公司简介：移动及 Web 应用开发公司，2009 年成立于新加坡。",
+        summary: "负责方向：全栈业务功能开发、数据校验、API 性能优化、前端组件化、部署管理",
         tags: [
           "React",
           "TypeScript",
@@ -441,7 +450,7 @@ export const zh: PortfolioContent = {
       },
       {
         title: "职业起点",
-        body: "2012 年毕业后加入 Singsys，从事全栈开发工作。",
+        body: "2012 年加入新加坡 Singsys，从实习生起步从事全栈开发工作。",
       },
     ],
   },

@@ -64,6 +64,9 @@ export type PortfolioContent = {
       company: string;
       role: string;
       dates: string;
+      location: string;
+      /** One-line company description; shown when the resume gives one. */
+      companyNote?: string;
       summary: string;
       tags: readonly string[];
       contributions: readonly string[];

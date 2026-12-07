@@ -1,8 +1,8 @@
 export const shared = {
   name: "Joseph Wu",
   email: "josephwu90@gmail.com",
-  phone: "+18287153599",
-  phoneDisplay: "+1 828 715 3599",
+  phone: "+17543283594",
+  phoneDisplay: "+1 754 328 3594",
   portrait: "/images/joseph-portrait.jpg",
 } as const;
 
